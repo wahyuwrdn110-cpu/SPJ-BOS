@@ -12,13 +12,15 @@ Aplikasi untuk menyusun berkas SPJ dari BKU. Ini alat bantu: pencatatan resmi te
 | manifest.json, sw.js, icon-*.png | Agar bisa dipasang di layar HP |
 
 ## B. Menyiapkan Firebase (sekali saja)
+Konfigurasi web project `spj-bos-e6868` sudah diisi pada `firebase-config.js`. Jika memakai project lain, ganti nilai pada file tersebut dari **Firebase Console > Project settings > Your apps > Web**.
+
 1. Buka console.firebase.google.com, masuk dengan akun Google, klik **Add project**, beri nama. Analytics tidak diperlukan.
 2. Menu **Authentication** > Get started > Sign-in method > **Email/Password** > Enable > Save.
 3. Tab **Users** > **Add user**: isi email bendahara dan kata sandi (minimal 8 karakter).
 4. **Authentication > Settings > User actions**: matikan **Enable create (sign-up)**.
 5. Menu **Firestore Database** > **Create database** > pilih lokasi terdekat (misalnya Jakarta) > **production mode**.
 6. Tab **Rules**: hapus isinya, tempel isi firestore.rules, klik **Publish**.
-7. **Project settings** (ikon gerigi) > Your apps > ikon **</>** > daftarkan aplikasi. Salin apiKey, authDomain, projectId, appId ke firebase-config.js (buka dengan Notepad), lalu simpan.
+7. Pastikan **Project settings** (ikon gerigi) > **Your apps** > aplikasi web menunjukkan project `spj-bos-e6868`. Nilai `apiKey`, `authDomain`, `projectId`, dan `appId` sudah dicocokkan pada `firebase-config.js`.
 
 ## C. Menayangkan aplikasi (pilih salah satu)
 ### Cara 1: GitHub Pages
