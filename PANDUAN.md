@@ -43,7 +43,7 @@ Buka link di Chrome > menu titik tiga > **Tambahkan ke layar utama**. Di iPhone:
 
 ## D. Cara pakai
 ### 1. Masuk
-Gulir ke kotak **Penyimpanan Firebase** di bawah halaman, isi email dan kata sandi, klik **Masuk**.
+Saat halaman dibuka, akan tampil halaman masuk terlebih dahulu. Isi email dan kata sandi akun Firebase yang terdaftar, lalu klik **Masuk**. Aplikasi utama baru terbuka setelah autentikasi berhasil. Jika sudah login, Firebase dapat mempertahankan sesi pada browser.
 
 ### 2. Data sekolah
 Isi pemda, dinas, sekolah, alamat, kota, kepala sekolah, bendahara, NIP, dan sumber dana. Unggah dua logo (masing-masing di bawah 200 KB).
