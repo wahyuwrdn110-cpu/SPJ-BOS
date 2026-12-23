@@ -34,8 +34,9 @@ button,.btn{display:inline-block;border:0;border-radius:10px;padding:10px 20px;m
 @media screen and (max-width:760px){.app{display:block;margin:0;padding:10px;border-radius:0}nav{flex-direction:row;overflow-x:auto;padding:6px;margin-bottom:12px}nav a{margin:0;border-radius:99px;white-space:nowrap}.profil,#kal{display:none}#langkah{grid-template-columns:1fr 1fr}.sheet{padding:18px}.kop{grid-template-columns:48px 1fr 48px}.kop img{max-width:46px}}
 @media screen and (max-width:760px){#tbl .list tr{display:block;padding:10px 0;border-bottom:1px solid #e4e8ee}#tbl .list tr:first-child{display:none}#tbl .list td{display:block;border:0;padding:2px 0}#tbl .list td:empty{display:none}#tbl .list td:nth-child(3)::before{content:'Masuk: '}#tbl .list td:nth-child(4)::before{content:'Keluar: '}#tbl .list td:nth-child(6)::before{content:'SIPLah: '}}
 .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}.chips button{margin:0;white-space:nowrap;background:#eef2f6;color:#1d2238;border-radius:99px;padding:7px 16px}.chips button.on{background:#0b4a5e;color:#fff}.list .grup td{background:#e6f0f3;color:#0b4a5e}
-@page{size:A4;margin:15mm}
-@media print{:root{padding:0}body{background:#fff}.app{display:block;margin:0;padding:0;background:none;box-shadow:none;max-width:none;min-height:0}nav,#langkah,.no,.view{display:none!important}#berkas{display:block!important}.sheet{max-width:none;margin:0;padding:0;box-shadow:none;break-after:page}[contenteditable]{background:none}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.modal-backdrop{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:20px;background:#262b45cc;backdrop-filter:blur(3px)}.modal-backdrop[hidden]{display:none!important}.tema-modal{width:min(420px,100%);background:#d9e1e6;border:1px solid #fff;border-radius:20px;padding:22px;box-shadow:0 24px 70px #0008;color:#1d2238}.tema-modal h3{margin:0 0 8px;color:#262b45;font-size:18px}.tema-modal p{margin:0;color:#5f6678}.modal-tindakan{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.modal-tindakan button{margin:0}.modal-tindakan .batal{background:#eef2f6;color:#262b45}.modal-tindakan .konfirmasi{background:#0b4a5e}.toast-tema{position:fixed;right:20px;bottom:20px;z-index:1001;width:min(360px,calc(100% - 40px));padding:13px 16px;border-left:5px solid #25a06e;border-radius:12px;background:#fff;color:#1d2238;box-shadow:0 14px 36px #0004;font-weight:500}.toast-tema.gagal{border-left-color:#a0485a}.toast-tema[hidden]{display:none!important}
+@page{size:A4 portrait;margin:12mm 14mm}
+@media print{:root{padding:0}body{background:#fff;margin:0!important}.app{display:block;margin:0;padding:0;background:none;box-shadow:none;max-width:none!important;min-height:0}nav,#langkah,.no,.view{display:none!important}#berkas{display:block!important}#out{width:182mm;margin:0}.sheet{width:182mm;max-width:none;margin:0;padding:0;box-shadow:none;font:11pt/1.35 "Times New Roman",serif;break-after:page;page-break-after:always;overflow:visible}.sheet:last-of-type{break-after:auto;page-break-after:auto}.sheet h2{font-size:13pt;margin:10pt 0 8pt}.sheet table{font-size:9pt}.sheet td,.sheet th{padding:2pt 3pt}.kop{grid-template-columns:20mm 1fr 20mm;padding-bottom:2mm;margin-bottom:4mm}.kop img{max-width:18mm;max-height:22mm}.kop b{font-size:13pt}.sign{break-inside:avoid}.sign p{margin-top:18mm}[contenteditable]{background:none!important;color:#000}[hidden]{display:none!important}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#0b4a5e"></head><body><div class="app"><nav><div class="profil"><div id="foto">🏫</div><b id="pNama">Nama sekolah</b><small id="pBend">Bendahara BOSP</small></div><a href="#beranda">▦ &nbsp;Dasbor</a><a href="#sekolah">🏫 &nbsp;Data sekolah</a><a href="#unggah">📤 &nbsp;Unggah BKU</a><a href="#transaksi">🧾 &nbsp;Cek jenis</a><a href="#berkas">🖨️ &nbsp;Cetak SPJ</a><div id="kal"></div></nav><main>
 <div id="langkah" class="no"></div><section class="view" id="beranda"><div class="atas" id="kpi"></div>
 <div class="baris b1"><div class="panel"><div class="jdl"><b>Transaksi terbaru</b><a href="#transaksi">Lihat semua</a></div><div id="baru"></div></div><div class="panel" id="batang"></div></div>
@@ -44,7 +45,7 @@ button,.btn{display:inline-block;border:0;border-radius:10px;padding:10px 20px;m
 <section class="view" id="unggah"><h2 class="t">Unggah BKU</h2><div class="card"><label>File BKU (.xlsx, .xls, .csv)<input type="file" id="file" accept=".xlsx,.xls,.csv"></label><button id="demo">Coba dengan contoh BKU dari foto</button><p id="msg" role="status"></p><div class="form" id="map"></div><button id="baca" hidden>Baca transaksi</button></div></section>
 <section class="view" id="transaksi"><h2 class="t">Transaksi</h2><div class="cards" id="sum"></div><div class="card scroll" id="tbl" style="margin-top:14px">Belum ada transaksi. Unggah BKU lebih dulu.</div><div class="card scroll" id="kartuPeserta" style="margin-top:14px" hidden><b id="judulPeserta"></b><small>Isi sekali. Bisa juga tempel dua kolom (nama dan jabatan) dari Excel ke kolom Nama.</small><table class="list"><thead><tr><th>No</th><th>Nama</th><th>Jabatan</th><th></th></tr></thead><tbody id="isiPeserta"></tbody></table><button type="button" id="tambahPeserta">+ Tambah orang</button></div>
 <button id="buat" hidden>Buat semua berkas</button></section>
-<section class="view" id="berkas"><div class="no"><h2 class="t">Berkas SPJ</h2><div class="form"><label>Bulan<select id="saringBulan"></select></label><label>Jenis berkas<select id="saring"></select></label></div><p>Isi bagian kuning sesuai bukti asli, lalu cetak lewat Export → PDF.</p></div><div id="out">Belum ada berkas.</div></section>
+<section class="view" id="berkas"><div class="no"><h2 class="t">Berkas SPJ</h2><div class="form"><label>Bulan<select id="saringBulan"></select></label><label>Jenis berkas<select id="saring"></select></label></div><p>Isi bagian kuning sesuai bukti asli, lalu gunakan tombol cetak dan pilih <b>A4</b> serta <b>Save as PDF</b>.</p><button type="button" id="cetakA4">Cetak / Export PDF A4</button></div><div id="out">Belum ada berkas.</div></section>
 </main></div>
 <script>
 const $=i=>document.getElementById(i);
@@ -160,33 +161,44 @@ $('langkah').innerHTML=[['sekolah','Data sekolah'],['unggah','Unggah BKU'],['tra
 kpi();langkah();addEventListener('hashchange',()=>{kpi();langkah()});
 function saringBerkas(){const t=$('saring').value,b=$('saringBulan').value;document.querySelectorAll('.sheet').forEach(x=>x.hidden=(!!t&&x.dataset.t!=t)||(!!b&&x.dataset.bl!=b))}
 $('saring').onchange=$('saringBulan').onchange=saringBerkas;
+$('cetakA4').onclick=()=>window.print();
 $('out').onchange=e=>{const el=e.target;if(!el.classList.contains('foto'))return;el.nextElementSibling.innerHTML='';for(const f of el.files){const r=new FileReader();r.onload=()=>{const g=new Image();g.src=r.result;g.style.cssText='max-width:100%;max-height:300px;display:block;margin:6px 0';el.nextElementSibling.append(g)};r.readAsDataURL(f)}};
 </script><div class="no" style="max-width:1180px;margin:0 auto 24px;background:#fff;border-radius:14px;padding:16px">
 <b>☁️ Penyimpanan Firebase</b> <span id="fStat" role="status"></span>
-<div id="fMasuk" class="form"><label>Email<input id="fEmail" type="email" autocomplete="username"></label><label>Kata sandi<input id="fSandi" type="password" autocomplete="current-password"></label><div><button id="fLogin">Masuk</button></div></div>
+<form id="fMasuk" class="form" autocomplete="on"><label>Email akun Firebase<input id="fEmail" type="email" autocomplete="username" required></label><label>Kata sandi email akun ini<input id="fSandi" type="password" autocomplete="current-password" required></label><div><button type="submit" id="fLogin">Masuk</button></div></form>
 <div id="fData" hidden><div class="form"><label>Nama arsip<input id="fNama" placeholder="Contoh: BKU 2026-02"></label><label>Arsip tersimpan<select id="fList"></select></label></div>
 <button id="fSimpan">Simpan</button> <button id="fBuka">Buka</button> <button id="fKeluar">Keluar</button></div></div>
+<div id="modalSimpan" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="judulModalSimpan" hidden>
+<div class="tema-modal"><h3 id="judulModalSimpan">Konfirmasi penyimpanan</h3><p id="teksModalSimpan">Simpan data aplikasi ke arsip Firebase?</p><div class="modal-tindakan"><button type="button" id="batalSimpan" class="batal">Batal</button><button type="button" id="konfirmasiSimpan" class="konfirmasi">Ya, Simpan</button></div></div></div>
+<div id="toastTema" class="toast-tema" role="status" aria-live="polite" hidden></div>
 <script src="https://www.gstatic.com/firebasejs/13.5.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/13.5.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore-compat.js"></script>
 <script src="firebase-config.js"></script>
 <script>
 if('serviceWorker' in navigator&&location.protocol=='https:')navigator.serviceWorker.register('sw.js');
-(()=>{const kabar=t=>$('fStat').textContent=t;
+(()=>{let toastTimer;
+const kabar=(t,gagal=false)=>{$('fStat').textContent=t;clearTimeout(toastTimer);const toast=$('toastTema');toast.textContent=t;toast.classList.toggle('gagal',gagal);toast.hidden=false;toastTimer=setTimeout(()=>toast.hidden=true,3500)};
 if(!window.firebase||!window.FB||/ISI_/.test(FB.apiKey+FB.projectId)){kabar('Belum tersambung: isi firebase-config.js.');$('fMasuk').hidden=true;return}
 firebase.initializeApp(FB);const auth=firebase.auth(),db=firebase.firestore();
 const arsip=()=>db.collection('users').doc(auth.currentUser.uid).collection('arsip');
-const jalan=async(f,ok)=>{kabar('Memproses…');try{await f();kabar(ok)}catch(e){kabar('Gagal: '+e.message)}};
+const jalan=async(f,ok)=>{kabar('Memproses…');try{await f();kabar(ok)}catch(e){kabar('Gagal: '+e.message,true)}};
 async function daftar(){const q=await arsip().get();$('fList').innerHTML=q.docs.map(d=>`<option>${esc(d.id)}</option>`).join('')}
 auth.onAuthStateChanged(u=>{$('fMasuk').hidden=!!u;$('fData').hidden=!u;if(u)jalan(daftar,'Masuk sebagai '+u.email);else $('fList').innerHTML=''});
-$('fLogin').onclick=()=>jalan(()=>auth.signInWithEmailAndPassword($('fEmail').value.trim(),$('fSandi').value),'');
+$('fMasuk').addEventListener('submit',e=>{e.preventDefault();const email=$('fEmail').value.trim(),password=$('fSandi').value;if(!email||!password){kabar('Isi email dan kata sandi akun Firebase.',true);return}jalan(()=>auth.signInWithEmailAndPassword(email,password),'')});
 $('fKeluar').onclick=async()=>{await auth.signOut();try{localStorage.removeItem('spj')}catch(e){}location.reload()};
 const isian=()=>[...document.querySelectorAll('#out [contenteditable]')].map(x=>x.textContent);
-$('fSimpan').onclick=()=>{const nama=$('fNama').value.trim().replace(/\//g,'-');if(!nama||!data.length){kabar('Unggah BKU dan isi nama arsip dulu.');return}
+$('fSimpan').onclick=()=>{const nama=$('fNama').value.trim().replace(/\//g,'-');if(!nama||!data.length){kabar('Unggah BKU dan isi nama arsip dulu.',true);return}
+$('teksModalSimpan').textContent=`Simpan data ke arsip "${nama}"? Arsip dengan nama yang sama akan ditimpa.`;
+$('modalSimpan').hidden=false;$('konfirmasiSimpan').focus()};
+$('batalSimpan').onclick=()=>{$('modalSimpan').hidden=true;$('fSimpan').focus()};
+$('modalSimpan').addEventListener('click',e=>{if(e.target.id==='modalSimpan')$('batalSimpan').click()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('modalSimpan').hidden)$('batalSimpan').click()});
+$('konfirmasiSimpan').onclick=()=>{const nama=$('fNama').value.trim().replace(/\//g,'-');$('modalSimpan').hidden=true;
 const sekolah={peserta:$('peserta').value};for(const k in IDS)sekolah[k]=$('v_'+k).value;
 const isi=JSON.stringify({sekolah,data,saldoAwal,logos,isian:isian()});
-if(new Blob([isi]).size>900000){kabar('Data terlalu besar. Perkecil logo (di bawah 200 KB).');return}
-jalan(async()=>{await arsip().doc(nama).set({isi,diubah:firebase.firestore.FieldValue.serverTimestamp()});await daftar();$('fList').value=nama},'Tersimpan.')};
+if(new Blob([isi]).size>900000){kabar('Data terlalu besar. Perkecil logo (di bawah 200 KB).',true);return}
+ jalan(async()=>{await arsip().doc(nama).set({isi,diubah:firebase.firestore.FieldValue.serverTimestamp()});await daftar();$('fList').value=nama},'Tersimpan.')};
 $('fBuka').onclick=()=>jalan(async()=>{const id=$('fList').value;if(!id)throw new Error('Belum ada arsip');const d=JSON.parse((await arsip().doc(id).get()).data().isi);
 for(const k in IDS)$('v_'+k).value=d.sekolah[k]||'';$('peserta').value=d.sekolah.peserta||'';orangList=$('peserta').value.split('\n').map(x=>{const p=x.split('\t');return[p[0],p[1]||'']});gambarPeserta();
 d.logos.forEach((x,i)=>logos[i]=x);data=d.data;saldoAwal=d.saldoAwal;$('fNama').value=id;gambarTabel();$('buat').hidden=false;ringkas();
